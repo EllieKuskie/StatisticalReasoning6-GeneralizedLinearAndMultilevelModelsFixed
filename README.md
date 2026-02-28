@@ -1,16 +1,21 @@
+---
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
 Activity 14: Statistical reasoning 6: generalized linear and multilevel
-models
-================
+models ================
 
 Welcome! This is the sixth statistical reasoning activity. The goals of
 this activity are to understand how to implement and interpret both
 generalized linear models and multilevel models. Specifically, you will:
 
-- Learn to identify an appropriate distribution to use with data
-- Implement and interpret generalized linear models, including
-  understanding how to interpret results based on “link functions”
-- Implement and interpret multilevel models by adding “random effects”
-  to models
+-   Learn to identify an appropriate distribution to use with data
+-   Implement and interpret generalized linear models, including
+    understanding how to interpret results based on “link functions”
+-   Implement and interpret multilevel models by adding “random effects”
+    to models
 
 This is also the final activity of the class! Congratulations on making
 it!!
@@ -123,13 +128,15 @@ data("gala")
 head(gala)
 ```
 
-                 Species Endemics  Area Elevation Nearest Scruz Adjacent
-    Baltra            58       23 25.09       346     0.6   0.6     1.84
-    Bartolome         31       21  1.24       109     0.6  26.3   572.33
-    Caldwell           3        3  0.21       114     2.8  58.7     0.78
-    Champion          25        9  0.10        46     1.9  47.4     0.18
-    Coamano            2        1  0.05        77     1.9   1.9   903.82
-    Daphne.Major      18       11  0.34       119     8.0   8.0     1.84
+```         
+             Species Endemics  Area Elevation Nearest Scruz Adjacent
+Baltra            58       23 25.09       346     0.6   0.6     1.84
+Bartolome         31       21  1.24       109     0.6  26.3   572.33
+Caldwell           3        3  0.21       114     2.8  58.7     0.78
+Champion          25        9  0.10        46     1.9  47.4     0.18
+Coamano            2        1  0.05        77     1.9   1.9   903.82
+Daphne.Major      18       11  0.34       119     8.0   8.0     1.84
+```
 
 ``` r
 # Look at the help page too!
@@ -202,21 +209,23 @@ pairs(m.elev)
 summary(m.elev)
 ```
 
-     Family: poisson 
-      Links: mu = log 
-    Formula: Endemics ~ 1 + Elevation 
-       Data: gala (Number of observations: 30) 
-      Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
-             total post-warmup draws = 4000
+```         
+ Family: poisson 
+  Links: mu = log 
+Formula: Endemics ~ 1 + Elevation 
+   Data: gala (Number of observations: 30) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
 
-    Regression Coefficients:
-              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-    Intercept    30.80     48.84     2.51   116.49 1.60        7       11
-    Elevation    -0.08      0.14    -0.32     0.00 1.59        7       11
+Regression Coefficients:
+          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept    30.80     48.84     2.51   116.49 1.60        7       11
+Elevation    -0.08      0.14    -0.32     0.00 1.59        7       11
 
-    Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
-    and Tail_ESS are effective sample size measures, and Rhat is the potential
-    scale reduction factor on split chains (at convergence, Rhat = 1).
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+```
 
 ------------------------------------------------------------------------
 
@@ -286,21 +295,23 @@ make it biologically meaningful. Let’s revisit the summary:
 print(m.elev2, digits = 4)
 ```
 
-     Family: poisson 
-      Links: mu = log 
-    Formula: Endemics ~ 1 + Elevation_ctr 
-       Data: gala (Number of observations: 30) 
-      Draws: 4 chains, each with iter = 6000; warmup = 4000; thin = 1;
-             total post-warmup draws = 8000
+```         
+ Family: poisson 
+  Links: mu = log 
+Formula: Endemics ~ 1 + Elevation_ctr 
+   Data: gala (Number of observations: 30) 
+  Draws: 4 chains, each with iter = 6000; warmup = 4000; thin = 1;
+         total post-warmup draws = 8000
 
-    Regression Coefficients:
-                  Estimate Est.Error l-95% CI u-95% CI   Rhat Bulk_ESS Tail_ESS
-    Intercept       3.0751    0.0412   2.9910   3.1525 1.0036     1177     1177
-    Elevation_ctr   0.0013    0.0001   0.0011   0.0014 1.0003     3401     4284
+Regression Coefficients:
+              Estimate Est.Error l-95% CI u-95% CI   Rhat Bulk_ESS Tail_ESS
+Intercept       3.0751    0.0412   2.9910   3.1525 1.0036     1177     1177
+Elevation_ctr   0.0013    0.0001   0.0011   0.0014 1.0003     3401     4284
 
-    Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
-    and Tail_ESS are effective sample size measures, and Rhat is the potential
-    scale reduction factor on split chains (at convergence, Rhat = 1).
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+```
 
 Normally, we would look at the estimate of `Elevation_ctr` (0.0013 for
 my model) and say that “for every one meter of Elevation, we have an
@@ -311,7 +322,7 @@ when we plot the
 `estimate_expectation(m.elev2, by = 'Elevation_ctr', predict = 'link')`.
 
 We want things on the “response” aka “measurement” scale, though, which
-is in the units that we care about (# of species). To back-transform
+is in the units that we care about (\# of species). To back-transform
 this and interpret it properly, we need to do two things:
 
 1.  Back transform the value using the inverse of the link function - in
@@ -328,7 +339,9 @@ My slope value is 0.0013, so I will take the `exp()` of that value:
 exp(0.0013)
 ```
 
-    [1] 1.001301
+```         
+[1] 1.001301
+```
 
 This back transforms to 1.0013
 
@@ -428,9 +441,9 @@ Interpret the model coefficients by writing a 2-3 sentence results
 paragraph that answers:
 
 1.  What is the effect of distance from Santa Cruz Island on number of
-    non-endemic species? Report the a) original output on the log
-    scale, b) your backtransformed value, and c) the percent change that
-    this translates to. Describe the effect using the proper units.
+    non-endemic species? Report the a) original output on the log scale,
+    b)  your backtransformed value, and c) the percent change that this
+        translates to. Describe the effect using the proper units.
 2.  Does it seem like the slope estimate is different from zero? Why?
 
 ------------------------------------------------------------------------
@@ -492,89 +505,93 @@ m.turt <-
       file = "output/m.turt")
 ```
 
-    Running /Library/Frameworks/R.framework/Resources/bin/R CMD SHLIB foo.c
-    using C compiler: ‘Apple clang version 12.0.5 (clang-1205.0.22.9)’
-    using SDK: ‘MacOSX11.3.sdk’
-    clang -arch arm64 -I"/Library/Frameworks/R.framework/Resources/include" -DNDEBUG   -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/Rcpp/include/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/unsupported"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/BH/include" -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/StanHeaders/include/src/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/StanHeaders/include/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppParallel/include/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/rstan/include" -DEIGEN_NO_DEBUG  -DBOOST_DISABLE_ASSERTS  -DBOOST_PENDING_INTEGER_LOG2_HPP  -DSTAN_THREADS  -DUSE_STANC3 -DSTRICT_R_HEADERS  -DBOOST_PHOENIX_NO_VARIADIC_EXPRESSION  -D_HAS_AUTO_PTR_ETC=0  -include '/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/StanHeaders/include/stan/math/prim/fun/Eigen.hpp'  -D_REENTRANT -DRCPP_PARALLEL_USE_TBB=1   -I/opt/R/arm64/include    -fPIC  -falign-functions=64 -Wall -g -O2  -c foo.c -o foo.o
-    In file included from <built-in>:1:
-    In file included from /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/StanHeaders/include/stan/math/prim/fun/Eigen.hpp:22:
-    In file included from /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/Eigen/Dense:1:
-    In file included from /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/Eigen/Core:19:
-    /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/Eigen/src/Core/util/Macros.h:679:10: fatal error: 'cmath' file not found
-    #include <cmath>
-             ^~~~~~~
-    1 error generated.
-    make: *** [foo.o] Error 1
+```         
+Running /Library/Frameworks/R.framework/Resources/bin/R CMD SHLIB foo.c
+using C compiler: ‘Apple clang version 12.0.5 (clang-1205.0.22.9)’
+using SDK: ‘MacOSX11.3.sdk’
+clang -arch arm64 -I"/Library/Frameworks/R.framework/Resources/include" -DNDEBUG   -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/Rcpp/include/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/unsupported"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/BH/include" -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/StanHeaders/include/src/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/StanHeaders/include/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppParallel/include/"  -I"/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/rstan/include" -DEIGEN_NO_DEBUG  -DBOOST_DISABLE_ASSERTS  -DBOOST_PENDING_INTEGER_LOG2_HPP  -DSTAN_THREADS  -DUSE_STANC3 -DSTRICT_R_HEADERS  -DBOOST_PHOENIX_NO_VARIADIC_EXPRESSION  -D_HAS_AUTO_PTR_ETC=0  -include '/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/StanHeaders/include/stan/math/prim/fun/Eigen.hpp'  -D_REENTRANT -DRCPP_PARALLEL_USE_TBB=1   -I/opt/R/arm64/include    -fPIC  -falign-functions=64 -Wall -g -O2  -c foo.c -o foo.o
+In file included from <built-in>:1:
+In file included from /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/StanHeaders/include/stan/math/prim/fun/Eigen.hpp:22:
+In file included from /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/Eigen/Dense:1:
+In file included from /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/Eigen/Core:19:
+/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library/RcppEigen/include/Eigen/src/Core/util/Macros.h:679:10: fatal error: 'cmath' file not found
+#include <cmath>
+         ^~~~~~~
+1 error generated.
+make: *** [foo.o] Error 1
+```
 
 ``` r
 summary(m.turt)
 ```
 
-     Family: binomial 
-      Links: mu = logit 
-    Formula: female | trials(total_turtles) ~ 1 + temp 
-       Data: turtle (Number of observations: 15) 
-      Draws: 4 chains, each with iter = 4000; warmup = 1000; thin = 1;
-             total post-warmup draws = 12000
+```         
+ Family: binomial 
+  Links: mu = logit 
+Formula: female | trials(total_turtles) ~ 1 + temp 
+   Data: turtle (Number of observations: 15) 
+  Draws: 4 chains, each with iter = 4000; warmup = 1000; thin = 1;
+         total post-warmup draws = 12000
 
-    Regression Coefficients:
-              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-    Intercept    62.95     12.02    40.97    87.99 1.00     4405     5317
-    temp         -2.27      0.43    -3.16    -1.48 1.00     4350     5141
+Regression Coefficients:
+          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept    62.95     12.02    40.97    87.99 1.00     4405     5317
+temp         -2.27      0.43    -3.16    -1.48 1.00     4350     5141
 
-    Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
-    and Tail_ESS are effective sample size measures, and Rhat is the potential
-    scale reduction factor on split chains (at convergence, Rhat = 1).
-    000 [ 45%]  (Sampling)
-    Chain 4: Iteration:  800 / 4000 [ 20%]  (Warmup)
-    Chain 3: Iteration: 1400 / 4000 [ 35%]  (Sampling)
-    Chain 1: Iteration: 2600 / 4000 [ 65%]  (Sampling)
-    Chain 4: Iteration: 1001 / 4000 [ 25%]  (Sampling)
-    Chain 2: Iteration: 2200 / 4000 [ 55%]  (Sampling)
-    Chain 1: Iteration: 3000 / 4000 [ 75%]  (Sampling)
-    Chain 3: Iteration: 1800 / 4000 [ 45%]  (Sampling)
-    Chain 4: Iteration: 1400 / 4000 [ 35%]  (Sampling)
-    Chain 2: Iteration: 2600 / 4000 [ 65%]  (Sampling)
-    Chain 1: Iteration: 3400 / 4000 [ 85%]  (Sampling)
-    Chain 3: Iteration: 2200 / 4000 [ 55%]  (Sampling)
-    Chain 4: Iteration: 1800 / 4000 [ 45%]  (Sampling)
-    Chain 2: Iteration: 3000 / 4000 [ 75%]  (Sampling)
-    Chain 1: Iteration: 3800 / 4000 [ 95%]  (Sampling)
-    Chain 3: Iteration: 2600 / 4000 [ 65%]  (Sampling)
-    Chain 1: Iteration: 4000 / 4000 [100%]  (Sampling)
-    Chain 1: 
-    Chain 1:  Elapsed Time: 0.014 seconds (Warm-up)
-    Chain 1:                0.038 seconds (Sampling)
-    Chain 1:                0.052 seconds (Total)
-    Chain 1: 
-    Chain 4: Iteration: 2200 / 4000 [ 55%]  (Sampling)
-    Chain 2: Iteration: 3400 / 4000 [ 85%]  (Sampling)
-    Chain 3: Iteration: 3000 / 4000 [ 75%]  (Sampling)
-    Chain 4: Iteration: 2600 / 4000 [ 65%]  (Sampling)
-    Chain 2: Iteration: 3800 / 4000 [ 95%]  (Sampling)
-    Chain 3: Iteration: 3400 / 4000 [ 85%]  (Sampling)
-    Chain 2: Iteration: 4000 / 4000 [100%]  (Sampling)
-    Chain 2: 
-    Chain 2:  Elapsed Time: 0.014 seconds (Warm-up)
-    Chain 2:                0.039 seconds (Sampling)
-    Chain 2:                0.053 seconds (Total)
-    Chain 2: 
-    Chain 4: Iteration: 3000 / 4000 [ 75%]  (Sampling)
-    Chain 3: Iteration: 3800 / 4000 [ 95%]  (Sampling)
-    Chain 3: Iteration: 4000 / 4000 [100%]  (Sampling)
-    Chain 3: 
-    Chain 3:  Elapsed Time: 0.014 seconds (Warm-up)
-    Chain 3:                0.04 seconds (Sampling)
-    Chain 3:                0.054 seconds (Total)
-    Chain 3: 
-    Chain 4: Iteration: 3400 / 4000 [ 85%]  (Sampling)
-    Chain 4: Iteration: 3800 / 4000 [ 95%]  (Sampling)
-    Chain 4: Iteration: 4000 / 4000 [100%]  (Sampling)
-    Chain 4: 
-    Chain 4:  Elapsed Time: 0.014 seconds (Warm-up)
-    Chain 4:                0.042 seconds (Sampling)
-    Chain 4:                0.056 seconds (Total)
-    Chain 4: 
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+000 [ 45%]  (Sampling)
+Chain 4: Iteration:  800 / 4000 [ 20%]  (Warmup)
+Chain 3: Iteration: 1400 / 4000 [ 35%]  (Sampling)
+Chain 1: Iteration: 2600 / 4000 [ 65%]  (Sampling)
+Chain 4: Iteration: 1001 / 4000 [ 25%]  (Sampling)
+Chain 2: Iteration: 2200 / 4000 [ 55%]  (Sampling)
+Chain 1: Iteration: 3000 / 4000 [ 75%]  (Sampling)
+Chain 3: Iteration: 1800 / 4000 [ 45%]  (Sampling)
+Chain 4: Iteration: 1400 / 4000 [ 35%]  (Sampling)
+Chain 2: Iteration: 2600 / 4000 [ 65%]  (Sampling)
+Chain 1: Iteration: 3400 / 4000 [ 85%]  (Sampling)
+Chain 3: Iteration: 2200 / 4000 [ 55%]  (Sampling)
+Chain 4: Iteration: 1800 / 4000 [ 45%]  (Sampling)
+Chain 2: Iteration: 3000 / 4000 [ 75%]  (Sampling)
+Chain 1: Iteration: 3800 / 4000 [ 95%]  (Sampling)
+Chain 3: Iteration: 2600 / 4000 [ 65%]  (Sampling)
+Chain 1: Iteration: 4000 / 4000 [100%]  (Sampling)
+Chain 1: 
+Chain 1:  Elapsed Time: 0.014 seconds (Warm-up)
+Chain 1:                0.038 seconds (Sampling)
+Chain 1:                0.052 seconds (Total)
+Chain 1: 
+Chain 4: Iteration: 2200 / 4000 [ 55%]  (Sampling)
+Chain 2: Iteration: 3400 / 4000 [ 85%]  (Sampling)
+Chain 3: Iteration: 3000 / 4000 [ 75%]  (Sampling)
+Chain 4: Iteration: 2600 / 4000 [ 65%]  (Sampling)
+Chain 2: Iteration: 3800 / 4000 [ 95%]  (Sampling)
+Chain 3: Iteration: 3400 / 4000 [ 85%]  (Sampling)
+Chain 2: Iteration: 4000 / 4000 [100%]  (Sampling)
+Chain 2: 
+Chain 2:  Elapsed Time: 0.014 seconds (Warm-up)
+Chain 2:                0.039 seconds (Sampling)
+Chain 2:                0.053 seconds (Total)
+Chain 2: 
+Chain 4: Iteration: 3000 / 4000 [ 75%]  (Sampling)
+Chain 3: Iteration: 3800 / 4000 [ 95%]  (Sampling)
+Chain 3: Iteration: 4000 / 4000 [100%]  (Sampling)
+Chain 3: 
+Chain 3:  Elapsed Time: 0.014 seconds (Warm-up)
+Chain 3:                0.04 seconds (Sampling)
+Chain 3:                0.054 seconds (Total)
+Chain 3: 
+Chain 4: Iteration: 3400 / 4000 [ 85%]  (Sampling)
+Chain 4: Iteration: 3800 / 4000 [ 95%]  (Sampling)
+Chain 4: Iteration: 4000 / 4000 [100%]  (Sampling)
+Chain 4: 
+Chain 4:  Elapsed Time: 0.014 seconds (Warm-up)
+Chain 4:                0.042 seconds (Sampling)
+Chain 4:                0.056 seconds (Total)
+Chain 4: 
+```
 
 ------------------------------------------------------------------------
 
@@ -628,14 +645,14 @@ estimates of our parameters.
 For some simple terminology: in multi-level models our predictor
 variables can be either *fixed effects* or *random effects*
 
-- Fixed effects are the variables we care about getting a parameter
-  estimate from, like a slope value of how x affects y. **Every model we
-  have run so far has used exclusively fixed effects**
-- Random effects are the variables that contribute to clustering in our
-  data. They are many coefficients of the same type, and so we can help
-  the model learn about them as a set.
-- Sometimes, a variable can be treated as either a random or a fixed
-  effect.
+-   Fixed effects are the variables we care about getting a parameter
+    estimate from, like a slope value of how x affects y. **Every model
+    we have run so far has used exclusively fixed effects**
+-   Random effects are the variables that contribute to clustering in
+    our data. They are many coefficients of the same type, and so we can
+    help the model learn about them as a set.
+-   Sometimes, a variable can be treated as either a random or a fixed
+    effect.
 
 ------------------------------------------------------------------------
 
@@ -707,25 +724,27 @@ m.watertemp <-
 print(m.watertemp, digits = 3)
 ```
 
-     Family: gamma 
-      Links: mu = log 
-    Formula: size ~ 1 + water_temp 
-       Data: pie_crab (Number of observations: 392) 
-      Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
-             total post-warmup draws = 4000
+```         
+ Family: gamma 
+  Links: mu = log 
+Formula: size ~ 1 + water_temp 
+   Data: pie_crab (Number of observations: 392) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
 
-    Regression Coefficients:
-               Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
-    Intercept     3.355     0.056    3.246    3.466 1.001     4572     3150
-    water_temp   -0.038     0.003   -0.044   -0.032 1.000     4858     3138
+Regression Coefficients:
+           Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
+Intercept     3.355     0.056    3.246    3.466 1.001     4572     3150
+water_temp   -0.038     0.003   -0.044   -0.032 1.000     4858     3138
 
-    Further Distributional Parameters:
-          Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
-    shape   23.325     1.665   20.174   26.621 1.002     2803     2822
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
+shape   23.325     1.665   20.174   26.621 1.002     2803     2822
 
-    Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
-    and Tail_ESS are effective sample size measures, and Rhat is the potential
-    scale reduction factor on split chains (at convergence, Rhat = 1).
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+```
 
 Now let’s incorporate site as a random effect:
 
@@ -745,30 +764,32 @@ m.watertemp.site <-
 print(m.watertemp.site, digits = 3)
 ```
 
-     Family: gamma 
-      Links: mu = log 
-    Formula: size ~ 1 + water_temp + (1 | site) 
-       Data: pie_crab (Number of observations: 392) 
-      Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
-             total post-warmup draws = 4000
+```         
+ Family: gamma 
+  Links: mu = log 
+Formula: size ~ 1 + water_temp + (1 | site) 
+   Data: pie_crab (Number of observations: 392) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
 
-    Multilevel Hyperparameters:
-    ~site (Number of levels: 13) 
-                  Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
-    sd(Intercept)    0.126     0.037    0.077    0.222 1.002      905     1100
+Multilevel Hyperparameters:
+~site (Number of levels: 13) 
+              Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
+sd(Intercept)    0.126     0.037    0.077    0.222 1.002      905     1100
 
-    Regression Coefficients:
-               Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
-    Intercept     3.364     0.196    2.977    3.760 1.002     1028     1486
-    water_temp   -0.039     0.011   -0.061   -0.017 1.001     1101     1612
+Regression Coefficients:
+           Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
+Intercept     3.364     0.196    2.977    3.760 1.002     1028     1486
+water_temp   -0.039     0.011   -0.061   -0.017 1.001     1101     1612
 
-    Further Distributional Parameters:
-          Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
-    shape   30.132     2.208   26.004   34.593 1.001     2896     2345
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI  Rhat Bulk_ESS Tail_ESS
+shape   30.132     2.208   26.004   34.593 1.001     2896     2345
 
-    Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
-    and Tail_ESS are effective sample size measures, and Rhat is the potential
-    scale reduction factor on split chains (at convergence, Rhat = 1).
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+```
 
 ------------------------------------------------------------------------
 
@@ -777,10 +798,10 @@ print(m.watertemp.site, digits = 3)
 Interpret the output by writing a 2-3 sentence results paragraph that
 answers:
 
-1.  What is the effect of water_temp on creab size? Report the a)
-    original output on the log scale, b) your backtransformed value,
-    and c) the percent change that this translates to. Describe the
-    effect using the proper units.
+1.  What is the effect of water_temp on crab size? Report the a)
+    original output on the log scale, b) your backtransformed value, and
+    c)  the percent change that this translates to. Describe the effect
+        using the proper units.
 2.  Does it seem like the slope estimate is different from zero? Why?
 
 ------------------------------------------------------------------------
@@ -818,10 +839,10 @@ Congrats on finishing your final in-class activity!!!
 When you have finished, remember to pull, stage, commit, and push with
 GitHub:
 
-- Pull to check for updates to the remote branch
-- Stage your edits (after saving your document!) by checking the
-  documents you’d like to push
-- Commit your changes with a commit message
-- Push your changes to the remote branch
+-   Pull to check for updates to the remote branch
+-   Stage your edits (after saving your document!) by checking the
+    documents you’d like to push
+-   Commit your changes with a commit message
+-   Push your changes to the remote branch
 
 Then submit the well-labeled PDF on Gradescope. Thanks!
